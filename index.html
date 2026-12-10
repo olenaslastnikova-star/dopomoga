@@ -4,51 +4,67 @@
 <style>
 :root{--o:#F26A1B;--n:#1B2742;--bg:#FFF7F1;--l:#F2D9C8;color-scheme:light}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--n);font:400 18px/1.6 'Fira Sans',system-ui,Arial,sans-serif}
-h1,h2,h3{font-family:Bitter,Georgia,serif;line-height:1.15;margin:0}
-.w{max-width:1000px;margin:0 auto;padding:0 18px}
-header{background:var(--o);color:#fff;padding:34px 0 40px}
-header h1{font-size:clamp(34px,6vw,60px);margin-bottom:12px}header p{margin:0;font-size:21px;max-width:42ch}
-.qx{position:fixed;right:12px;top:12px;z-index:9;background:var(--n);color:#fff;border:2px solid #fff;border-radius:10px;padding:10px 16px;font:600 16px inherit;font-family:inherit;cursor:pointer}
-.sos{background:var(--n);color:#fff;padding:22px 0}.sos .w{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center}
-.sos b{font:700 22px Bitter,serif}.sos a{background:var(--o);color:#fff;text-decoration:none;font:700 28px Bitter,serif;padding:8px 22px;border-radius:10px}
-section{padding:34px 0 6px}h2{font-size:30px;margin-bottom:16px}
-.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
-.c{background:#fff;border:2px solid var(--l);border-radius:14px;padding:18px 20px}
-.c h3{font-size:20px;margin-bottom:6px}.c a{color:var(--n);font:700 24px Bitter,serif;text-decoration:none;display:block}.c small{color:#4B5670;font-size:16px}
-.c a:focus-visible,a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--n);outline-offset:2px}
-.step{display:flex;gap:14px;align-items:flex-start}.step i{flex:none;width:42px;height:42px;border-radius:50%;background:var(--o);color:#fff;font:700 22px/42px Bitter,serif;text-align:center;font-style:normal}
-details{background:#fff;border:2px solid var(--l);border-radius:12px;padding:12px 18px;margin-bottom:10px}summary{font:600 20px Bitter,serif;cursor:pointer}
-details ul{margin:10px 0 0;padding-left:22px}
-.note{background:#fff;border-left:6px solid var(--o);padding:14px 18px;border-radius:8px;margin:20px 0}
-footer{padding:30px 0 50px;color:#4B5670;font-size:16px}
+h1,h2,h3{font-family:Bitter,Georgia,serif;line-height:1.15;margin:0}.w{max-width:1000px;margin:0 auto;padding:0 18px}
+header{background:var(--o);color:#fff;padding:36px 0 40px}header h1{font-size:clamp(34px,6vw,60px);margin-bottom:12px}header p{margin:0;font-size:21px;max-width:44ch}
+header small{display:inline-block;margin-top:16px;background:var(--n);border-radius:20px;padding:4px 16px;font-size:16px}
+.sos{background:var(--n);color:#fff;padding:20px 0}.sos .w{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center}.sos b{font:700 22px Bitter,serif}
+a.t{display:inline-block;background:var(--o);color:#fff;text-decoration:none;font:700 26px Bitter,serif;padding:8px 20px;border-radius:10px}
+section{padding:34px 0 6px}h2{font-size:30px;margin-bottom:6px}.sub{margin:0 0 16px;color:#4B5670}
+.q{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px}.q button{font:600 17px 'Fira Sans',sans-serif;background:#fff;border:2px solid var(--n);color:var(--n);border-radius:24px;padding:9px 18px;cursor:pointer}
+.q button[aria-pressed="true"]{background:var(--n);color:#fff}
+.res{background:#fff;border:2px solid var(--o);border-radius:16px;padding:22px}.res h3{font-size:24px;margin-bottom:12px}.res .b{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}
+.res ol{margin:0;padding-left:22px}.res li{margin-bottom:6px}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.c{background:#fff;border:2px solid var(--l);border-radius:14px;padding:16px 20px}.c h3{font-size:19px;margin-bottom:4px}
+.c a{color:var(--n);font:700 23px Bitter,serif;text-decoration:none;display:block}.c small{color:#4B5670;font-size:16px;line-height:1.4;display:block}
+.g2{margin-top:18px}.g2>h3{font-size:20px;margin:0 0 10px}
+.law{counter-reset:s}.law .c{position:relative;padding-left:64px}.law .c:before{counter-increment:s;content:counter(s);position:absolute;left:16px;top:14px;width:34px;height:34px;border-radius:50%;background:var(--o);color:#fff;font:700 18px/34px Bitter,serif;text-align:center}
+details{background:#fff;border:2px solid var(--l);border-radius:12px;padding:12px 18px;margin-bottom:10px}summary{font:600 20px Bitter,serif;cursor:pointer}details ul{margin:10px 0 0;padding-left:22px}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--n);outline-offset:2px}
+footer{padding:30px 0 50px;color:#4B5670;font-size:15px}
 </style></head><body>
-<button class="qx" type="button" onclick="leave()" aria-label="Швидкий вихід: закрити сторінку">Швидкий вихід</button>
-<header><div class="w"><h1>Насильству немає виправдання</h1><p>Не мовчи. Допомога поруч: у громаді, по телефону й онлайн.</p></div></header>
-<div class="sos"><div class="w"><b>Небезпека зараз?</b><a href="tel:102">102</a><a href="tel:112">112</a></div></div>
+<header><div class="w"><h1>Насильству немає виправдання</h1><p>Не мовчи. Обери свою ситуацію й дізнайся, куди телефонувати.</p><small>Кампанія «16 днів проти насильства»: щороку з 25 листопада до 10 грудня</small></div></header>
+<div class="sos"><div class="w"><b>Небезпека зараз?</b><a class="t" href="tel:112">112</a><a class="t" href="tel:102">102</a></div></div>
 <main class="w">
-<section><h2>Куди зателефонувати</h2><div class="g">
-<div class="c"><h3>Урядова гаряча лінія</h3><a href="tel:1547">15-47</a><small>Домашнє насильство. Цілодобово, безкоштовно, з психологічною підтримкою.</small></div>
-<div class="c"><h3>«Ла Страда-Україна»</h3><a href="tel:116123">116 123</a><a href="tel:0800500335">0 800 500 335</a></div>
-<div class="c"><h3>Національна дитяча лінія</h3><a href="tel:772">772</a><a href="tel:0800500225">0 800 500 225</a></div>
-<div class="c"><h3>Безоплатна правова допомога</h3><a href="tel:0800213103">0 800 213 103</a></div>
-<div class="c"><h3>Чат-бот поліції</h3><a href="https://t.me/police_helpbot">@police_helpbot</a><small>Telegram, від МВС</small></div></div></section>
-<section><h2>У нашій громаді</h2><div class="c"><h3>Центр надання соціальних послуг Новогродівської міської ради</h3>
-<p style="margin:6px 0">вул. Соборності, 24<br><a href="tel:+380623733337">(062) 37-333-37</a></p>
-<small>Денний центр і мобільна бригада соціально-психологічної допомоги особам, які постраждали від домашнього насильства та насильства за ознакою статі: психологічна допомога, інформація про медичні й юридичні послуги.</small></div></section>
-<section><h2>Що робити</h2><div class="g">
-<div class="step"><i>1</i><div><b>Не мовчати.</b> Розкажіть довіреним людям і тримайте з ними постійний контакт.</div></div>
-<div class="step"><i>2</i><div><b>Діяти.</b> Повідомте поліцію, зверніться до психолога чи юриста, мобільної бригади, знайдіть безпечне житло.</div></div></div></section>
-<section><h2>Насильство буває різним</h2><div class="g">
-<div class="c"><h3>Фізичне</h3><small>Удари, штовхання, будь-яка шкода тілу.</small></div>
-<div class="c"><h3>Психологічне</h3><small>Приниження, залякування, навіювання почуття провини, заборона бачитися з рідними чи близькими.</small></div>
-<div class="c"><h3>Економічне</h3><small>Заборона навчатися чи працювати, обмеження доступу до власних коштів.</small></div>
-<div class="c"><h3>Сексуальне</h3><small>Примус до статевих актів, зокрема у шлюбі.</small></div></div></section>
+<section><h2>Що зараз відбувається?</h2><p class="sub">Оберіть ситуацію. Дзвінки на ці номери безкоштовні.</p>
+<div class="q" id="q" role="group" aria-label="Оберіть ситуацію"></div><div class="res" id="res" aria-live="polite"></div></section>
+<section><h2>Закон на вашому боці</h2><p class="sub">Домашнє насильство буває фізичним, психологічним, сексуальним і економічним. Закон захищає не лише подружжя, а й колишніх партнерів, родичів і тих, хто жив разом.</p>
+<div class="g law">
+<div class="c"><h3>Поліція має прибути</h3><small>За викликом на 102 поліція приїздить, оцінює ризики й фіксує подію.</small></div>
+<div class="c"><h3>Терміновий заборонний припис</h3><small>До 10 діб. Виноситься за результатами оцінки ризиків: за вашою заявою або з ініціативи поліцейського.</small></div>
+<div class="c"><h3>Обмежувальний припис</h3><small>Від 1 до 6 місяців. Його видає суд за заявою постраждалої особи або її представника.</small></div>
+<div class="c"><h3>Це може бути злочином</h3><small>Систематичне домашнє насильство (три й більше епізоди) карається за ст. 126-1 КК, порушення припису за ст. 390-1 КК. Фіксуйте кожен випадок.</small></div></div></section>
+<section><h2>Усі гарячі лінії</h2>
+<div class="g2"><h3>Екстрені служби</h3><div class="g">
+<div class="c"><h3>Єдиний екстрений номер</h3><a href="tel:112">112</a></div>
+<div class="c"><h3>Національна поліція</h3><a href="tel:102">102</a></div>
+<div class="c"><h3>Швидка допомога</h3><a href="tel:103">103</a><small>У разі травм</small></div></div></div>
+<div class="g2"><h3>Державні гарячі лінії</h3><div class="g">
+<div class="c"><h3>Урядова гаряча лінія</h3><a href="tel:1547">1547</a><small>Домашнє й гендерне насильство, насильство щодо дітей, торгівля людьми. Цілодобово. З-за кордону: +38 (044) 284-19-15. Для людей із порушенням слуху: Webcall 1547 на <a href="https://1547.ukc.gov.ua/" style="display:inline;font:600 16px 'Fira Sans'">1547.ukc.gov.ua</a>.</small></div>
+<div class="c"><h3>Безоплатна правнича допомога</h3><a href="tel:0800213103">0 800 213 103</a><small>Цілодобово, безкоштовно.</small></div>
+<div class="c"><h3>Уповноважений з прав людини</h3><a href="tel:0800501720">0 800 50 17 20</a></div>
+<div class="c"><h3>Чат-бот поліції</h3><a href="https://t.me/police_helpbot">@police_helpbot</a><small>Telegram, від МВС</small></div></div></div>
+<div class="g2"><h3>Національні безкоштовні лінії</h3><div class="g">
+<div class="c"><h3>«Ла Страда-Україна»</h3><a href="tel:116123">116 123</a><a href="tel:0800500335">0 800 500 335</a><small>Домашнє насильство, торгівля людьми, дискримінація. Анонімно.</small></div>
+<div class="c"><h3>Дитяча лінія</h3><a href="tel:116111">116 111</a><a href="tel:0800500225">0 800 500 225</a></div>
+<div class="c"><h3>Торгівля людьми, мігранти</h3><a href="tel:527">527</a></div></div></div></section>
 <section><h2>Ознаки торгівлі людьми</h2>
 <details><summary>Дія: як залучають</summary><ul><li>Вербування через знайомих, друзів, рідних, ЗМІ й інтернет, фірми з працевлаштування, незнайомців, шлюбні агентства</li><li>Викрадення чи переховування</li><li>Переміщення транспортом, у тому числі через кордон</li><li>Передача чи одержання людини</li></ul></details>
 <details><summary>Спосіб: як примушують</summary><ul><li>Обман, шахрайство, шантаж, погрози, насильство</li><li>Використання уразливого фізичного чи психічного стану</li><li>Утримання документів, обмеження свободи пересування та зв’язку</li></ul></details>
-<details><summary>Мета: експлуатація</summary><ul><li>Примусова чи безоплатна праця</li><li>Залучення до жебракування</li><li>Примусове сурогатне материнство</li><li>Сексуальна експлуатація, порноіндустрія</li><li>Незаконне вилучення органів, участь в експериментах</li><li>Залучення до збройного конфлікту</li></ul></details>
-<p>Якщо ви або хтось із ваших рідних потрапив у біду та був експлуатований, телефонуйте: <a href="tel:+380623733337">(062) 37-333-37</a>.</p></section>
-<div class="note"><b>Безпека в мережі.</b> Якщо хтось може бачити ваш пристрій, відкрийте цю сторінку в приватному вікні браузера. Кнопка «Швидкий вихід» чи подвійне натискання Esc відкриє нейтральний сайт.</div>
-</main><footer><div class="w">Контакти зібрано з матеріалів Центру надання соціальних послуг. Перед зверненням перевірте актуальність номерів.</div></footer>
-<script>var t=0;function leave(){location.replace('https://www.google.com.ua/')}
-addEventListener('keydown',function(e){if(e.key==='Escape'){var n=Date.now();if(n-t<800)leave();t=n}})</script></body></html>
+<details><summary>Мета: експлуатація</summary><ul><li>Примусова чи безоплатна праця</li><li>Залучення до жебракування</li><li>Примусове сурогатне материнство</li><li>Сексуальна експлуатація, порноіндустрія</li><li>Незаконне вилучення органів, участь в експериментах</li><li>Залучення до збройного конфлікту</li></ul></details></section>
+</main><footer><div class="w">Номери звірено з офіційними сайтами державних органів станом на грудень 2026 року.</div></footer>
+<script>
+var S=[
+{n:'Мені загрожує небезпека зараз',t:'Телефонуйте негайно',c:[['112','112'],['102','102'],['103','103']],s:['Назвіть адресу й коротко опишіть, що відбувається.','Якщо можете, вийдіть у безпечне місце й не кладіть слухавку.','103 викликайте у разі травм.']},
+{n:'Мене ображають, контролюють чи б’ють',t:'Ви можете поговорити з фахівцями',c:[['1547','1547'],['116 123','116123'],['102','102']],s:['Не мовчіть: розкажіть довіреній людині й тримайте з нею зв’язок.','Фіксуйте кожен випадок: фото, повідомлення, свідки.','На 1547 вас зареєструють для отримання спеціалізованих послуг і дадуть психологічну підтримку.']},
+{n:'Я стала свідком насильства',t:'Повідомте про це',c:[['102','102'],['1547','1547']],s:['Телефонуйте 102 і розкажіть, що бачили чи чули.','Не втручайтеся самі, якщо це небезпечно для вас.','Запропонуйте постраждалій людині номер 1547.']},
+{n:'Йдеться про дитину',t:'Дитині потрібна допомога',c:[['102','102'],['116 111','116111'],['1547','1547'],['103','103']],s:['За безпосередньої небезпеки телефонуйте 102: назвіть, де дитина, що сталося й чи поруч кривдник.','У разі травм викликайте 103.','Дитяча лінія 116 111 або 0 800 500 225 працює для дітей і підлітків.']},
+{n:'Торгівля людьми',t:'Якщо людину обманом залучили чи утримують',c:[['1547','1547'],['527','527'],['116 123','116123'],['102','102']],s:['Не віддавайте документи й не погоджуйтеся на роботу без договору.','Якщо хтось із рідних потрапив у біду чи був експлуатований, телефонуйте.','Ознаки торгівлі людьми дивіться нижче.']},
+{n:'Потрібна юридична допомога',t:'Безоплатна правнича допомога',c:[['0 800 213 103','0800213103'],['0 800 50 17 20','0800501720']],s:['Контактний центр працює цілодобово й безкоштовно.','Уповноважений з прав людини приймає звернення за окремою гарячою лінією.']}];
+var q=document.getElementById('q'),r=document.getElementById('res');
+function show(i){[].forEach.call(q.children,function(b,j){b.setAttribute('aria-pressed',j===i)});var d=S[i];r.textContent='';
+var h=document.createElement('h3');h.textContent=d.t;var b=document.createElement('div');b.className='b';
+d.c.forEach(function(x){var a=document.createElement('a');a.className='t';a.href='tel:'+x[1];a.textContent=x[0];b.appendChild(a)});
+var o=document.createElement('ol');d.s.forEach(function(x){var l=document.createElement('li');l.textContent=x;o.appendChild(l)});r.append(h,b,o)}
+S.forEach(function(d,i){var b=document.createElement('button');b.type='button';b.textContent=d.n;b.onclick=function(){show(i)};q.appendChild(b)});show(0);
+</script></body></html>
